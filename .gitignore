@@ -1,0 +1,9 @@
+/.pilot/
+/.env
+/.env.*
+!/.env.example
+/google-oauth-client*.json
+__pycache__/
+*.pyc
+/frontend/node_modules/
+/frontend/dist/

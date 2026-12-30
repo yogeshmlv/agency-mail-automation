@@ -1,0 +1,191 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Length 2355 >>
+stream
+BT
+/F1 10 Tf
+50 760 Td
+14 TL
+(# Agency Mail - Step-by-Step Setup & User Guide \(Simple Terms\)) Tj T*
+() Tj T*
+(This guide explains how anyone can set up and use Agency Mail on a Windows computer from) Tj T*
+(scratch-no coding knowledge needed.) Tj T*
+() Tj T*
+() Tj T*
+() Tj T*
+(## What You Need Before Starting) Tj T*
+(1. A Windows PC) Tj T*
+(2. Python 3.12 or newer installed \(download from) Tj T*
+([python.org]\(https://www.python.org/downloads/\) - during installation, tick "Add) Tj T*
+(python.exe to PATH"\).) Tj T*
+(3. 1 to 5 Gmail accounts you want to send emails from.) Tj T*
+(4. About 5 minutes for a one-time free Google setup.) Tj T*
+() Tj T*
+() Tj T*
+() Tj T*
+(## Step 1: One-Time Free Google Setup \(Get Your Gmail Key\)) Tj T*
+(To let this app send emails from your Gmail safely, Google asks you to create a free app) Tj T*
+(key once:) Tj T*
+() Tj T*
+(1. Open [Google Cloud Console]\(https://console.cloud.google.com/\) and sign in with your) Tj T*
+(Google account.) Tj T*
+(2. Click the project dropdown at the top-left -> New Project -> name it Agency Email ->) Tj T*
+(click Create, then select it.) Tj T*
+(3. Click APIs & Services -> + Enable APIs and Services -> search for Gmail API -> click) Tj T*
+(Enable.) Tj T*
+(4. In the top search bar, search Google Auth Platform and open it -> click Get started:) Tj T*
+(* App name: Agency Email) Tj T*
+(* User support email: choose your Gmail) Tj T*
+(* Audience: select External) Tj T*
+(* Contact email: enter your Gmail -> click Create.) Tj T*
+(5. In the left menu, click Audience -> scroll to Test users -> click + Add users -> type) Tj T*
+(all 1 to 5 Gmail addresses you plan to connect -> click Save.) Tj T*
+(6. In the left menu, click Clients -> + Create client:) Tj T*
+(* Application type: choose Desktop app) Tj T*
+(* Click Create -> click Download JSON.) Tj T*
+(* Save this .json file somewhere safe on your PC \(like your Documents folder\), not) Tj T*
+(inside the project folder.) Tj T*
+() Tj T*
+() Tj T*
+() Tj T*
+(## Step 2: Open the App on Your Computer) Tj T*
+(1. Open the project folder and double-click Open Email Dashboard.cmd.) Tj T*
+(2. A black command window will open and your browser will automatically open) Tj T*
+(http://127.0.0.1:8765.) Tj T*
+(3. Important: Keep that black window open while using the app or sending emails. Closing) Tj T*
+(it stops sending.) Tj T*
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 2621 >>
+stream
+BT
+/F1 10 Tf
+50 760 Td
+14 TL
+() Tj T*
+() Tj T*
+() Tj T*
+(## Step 3: Connect & Verify Your Gmail Accounts) Tj T*
+(1. In the app's left menu, click Gmail accounts.) Tj T*
+(2. On the right under Connect Gmail, choose the .json file you downloaded in Step 1 and) Tj T*
+(click Connect Gmail.) Tj T*
+(3. A Google sign-in window will pop up:) Tj T*
+(* Pick your 1st Gmail account.) Tj T*
+(* If you see *"Google hasn't verified this app"*, click Advanced -> Go to Agency Email) Tj T*
+(\(unsafe\) -> Continue -> Allow.) Tj T*
+(4. Repeat this for up to 5 Gmail accounts using the same .json file \(you do not need to) Tj T*
+(log out of previous accounts\).) Tj T*
+(5. Verify each account \(required once per Gmail\):) Tj T*
+(* On each Gmail card, enter a second email address you own \(for example, another one of) Tj T*
+(your Gmail accounts\).) Tj T*
+(* Tick the checkbox and click Send real test email.) Tj T*
+(* Open that second inbox, Reply to the test email, then come back to the dashboard and) Tj T*
+(click Check for test reply.) Tj T*
+(* Once it turns green \(Test reply verified\), that account is ready!) Tj T*
+(6. Set Daily Send Limit: For brand-new or unused Gmail accounts, set the limit to 5 or) Tj T*
+(10 per day for the first few days \(maximum allowed is 25/day per account\).) Tj T*
+() Tj T*
+() Tj T*
+() Tj T*
+(## Step 4: Prepare Your Customer List \(2 Easy Options\)) Tj T*
+(Your list needs at least these 3 columns: email, first_name, company \(and an optional) Tj T*
+(personal_note column\).) Tj T*
+() Tj T*
+(* Option A - Upload Excel / CSV: Prepare a .csv or .xlsx file \(up to 5,000 rows\).) Tj T*
+(* Option B - Paste a Google Sheet Link:) Tj T*
+(1. Open your Google Sheet -> click Share -> change General Access to Anyone with the) Tj T*
+(link \(Viewer\).) Tj T*
+(2. Copy the Google Sheet URL.) Tj T*
+(3. In Campaigns, click Google Sheet URL and paste the link. *\(Optional: tick auto-queue) Tj T*
+(so any new rows you add to the Google Sheet later get picked up automatically.\)*) Tj T*
+() Tj T*
+() Tj T*
+() Tj T*
+(## Step 5: Write Once & Send Personalized Emails) Tj T*
+(1. Click Campaigns in the left menu.) Tj T*
+(2. From Gmail account: Keep Auto-rotate across all verified accounts selected so emails) Tj T*
+(spread automatically across your connected Gmail accounts.) Tj T*
+(3. Fill in your Campaign name, Business name, and Business postal address \(added to the) Tj T*
+(footer\).) Tj T*
+(4. Write one Subject and Message using placeholders and Spintax:) Tj T*
+(* {{first_name}} -> replaced with each customer's first name) Tj T*
+(* {{company}} -> replaced with each customer's company name) Tj T*
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 1626 >>
+stream
+BT
+/F1 10 Tf
+50 760 Td
+14 TL
+(* {Hi|Hello|Hey} \(Spintax\) -> automatically picks a different word for each person so) Tj T*
+(every email looks unique!) Tj T*
+(* Example:) Tj T*
+(* Subject: {Quick idea|Short question} for {{company}}) Tj T*
+(* Message: {Hi|Hello|Hey} {{first_name}}, {I noticed|I saw} {{company}} and wanted to) Tj T*
+(share...) Tj T*
+(5. Upload your CSV/Excel \(or paste your Google Sheet URL\), tick the permission box, and) Tj T*
+(click Prepare messages for review.) Tj T*
+(6. Preview a few generated emails, tick the send authorization box at the bottom, and) Tj T*
+(click Send all \(or Send batch\).) Tj T*
+(7. Leave the black command window open-emails send automatically 1 minute apart per) Tj T*
+(Gmail account, and replies/unsubscribes/bounces sync automatically in the background.) Tj T*
+() Tj T*
+() Tj T*
+() Tj T*
+(## Step 6: Track Everything & Reply in One Place) Tj T*
+(* Dashboard tab: Shows total Sent, Queued, Replied, and Unsub / Bounced. Click any Gmail) Tj T*
+(account card to filter by that sender, or use the dropdown filters and click Download) Tj T*
+(filtered CSV.) Tj T*
+(* Inbox tab: Shows recent inbox emails across all your connected Gmail accounts in one) Tj T*
+(place. Click Reply on any email to reply directly from the dashboard.) Tj T*
+() Tj T*
+() Tj T*
+() Tj T*
+(## Quick Do's & Don'ts) Tj T*
+(* Do start with 5-10 emails/day per Gmail account and use clean, valid email addresses.) Tj T*
+(* Do reconnect your Gmail accounts every 7 days if Google's Testing mode expires your) Tj T*
+(login.) Tj T*
+(* Don't close the black command window while a campaign is sending.) Tj T*
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000148 00000 n 
+0000002555 00000 n 
+0000002681 00000 n 
+0000005354 00000 n 
+0000005480 00000 n 
+0000007158 00000 n 
+0000007284 00000 n 
+trailer
+<< /Size 10 /Root 9 0 R >>
+startxref
+7333
+%%EOF

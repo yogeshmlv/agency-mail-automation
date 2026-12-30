@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --color-canvas: #f6f6f0;
+  --color-surface: #fffefa;
+  --color-ink: #182722;
+  --color-muted: #54665c;
+  --color-line: #dfe5da;
+  --color-forest: #152d27;
+  --color-pine: #256044;
+  --color-mint: #e3efdf;
+  --color-lime: #d9f49b;
+}
+
+@layer base {
+  body { @apply min-w-80 bg-canvas font-sans text-ink antialiased; }
+  button, select { @apply enabled:cursor-pointer disabled:cursor-not-allowed disabled:opacity-50; }
+  :focus-visible { @apply outline-2 outline-offset-3 outline-pine; }
+}
+
+@layer components {
+  .panel { @apply rounded-2xl border border-line bg-surface; }
+  .button { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors; }
+  .primary { @apply bg-forest text-white enabled:hover:bg-pine; }
+  .secondary { @apply border border-line bg-white text-ink enabled:hover:bg-mint; }
+  .input { @apply min-h-10 w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-muted; }
+}
+
+dialog::backdrop { background: rgb(21 45 39 / .45); }
