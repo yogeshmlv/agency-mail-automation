@@ -46,6 +46,8 @@ def connect():
 
 
 def lookup(db, table, identifier):
+    if table not in outreach.ALLOWED_TABLES:
+        raise ValueError("Unsupported record type.")
     if type(identifier) is not int:
         raise ValueError("Choose a saved record.")
     row = db.execute(f"SELECT * FROM {table} WHERE id=%s", (identifier,)).fetchone()
@@ -669,9 +671,11 @@ def export_campaign_csv(identifier, sender=None, status=None, reply_status=None)
             if reply_status != "none" and msg.get("reply_status") != reply_status:
                 continue
         writer.writerow([
-            msg["email"], msg["status"], msg.get("reply_status") or "",
-            msg_sender, msg["subject"],
-            msg["consent_evidence"], msg.get("attempted_at") or "", msg.get("replied_at") or "",
+            outreach.csv_cell(msg["email"]), outreach.csv_cell(msg["status"]),
+            outreach.csv_cell(msg.get("reply_status") or ""),
+            outreach.csv_cell(msg_sender), outreach.csv_cell(msg["subject"]),
+            outreach.csv_cell(msg["consent_evidence"]),
+            msg.get("attempted_at") or "", msg.get("replied_at") or "",
         ])
     return buffer.getvalue()
 
@@ -703,8 +707,10 @@ def export_sender_report_csv(sender=None, campaign_id=None, status=None, reply_s
             if reply_status != "none" and row["reply_status"] != reply_status:
                 continue
         writer.writerow([
-            row["campaign"], row["email"], row["status"], row["reply_status"],
-            row["sender"], row["subject"], row["attempted_at"] or "", row["replied_at"] or "",
+            outreach.csv_cell(row["campaign"]), outreach.csv_cell(row["email"]),
+            outreach.csv_cell(row["status"]), outreach.csv_cell(row["reply_status"]),
+            outreach.csv_cell(row["sender"]), outreach.csv_cell(row["subject"]),
+            row["attempted_at"] or "", row["replied_at"] or "",
         ])
     return buffer.getvalue()
 

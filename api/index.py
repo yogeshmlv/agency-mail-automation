@@ -71,8 +71,15 @@ def _session(headers):
 
 
 def _base_url(headers):
+    configured = os.environ.get("APP_BASE_URL", "").strip().rstrip("/")
+    if configured:
+        return configured
     proto = headers.get("X-Forwarded-Proto", "https").split(",")[0].strip()
-    host = headers.get("X-Forwarded-Host") or headers.get("Host") or "localhost"
+    if proto not in ("http", "https"):
+        proto = "https"
+    host = (headers.get("X-Forwarded-Host") or headers.get("Host") or "localhost").split(",")[0].strip()
+    if not re.fullmatch(r"[A-Za-z0-9.-]+(?::[0-9]{1,5})?", host):
+        raise ValueError("Invalid request host header.")
     return f"{proto}://{host}"
 
 
@@ -94,6 +101,9 @@ class handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Content-Security-Policy",
+                         "default-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
         if extra_headers:
             for k, v in extra_headers:
                 self.send_header(k, v)
@@ -118,8 +128,7 @@ class handler(BaseHTTPRequestHandler):
         if path == "/api/cron/tick":
             expected = os.environ.get("CRON_SECRET", "")
             auth = self.headers.get("Authorization", "")
-            query_secret = parse_qs(parsed.query).get("secret", [""])[0]
-            provided = auth.removeprefix("Bearer ").strip() if auth.startswith("Bearer ") else query_secret
+            provided = auth.removeprefix("Bearer ").strip() if auth.startswith("Bearer ") else ""
             if not expected or not hmac.compare_digest(provided, expected):
                 return self.json(401, {"error": "Unauthorized cron request."})
             try:

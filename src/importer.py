@@ -7,7 +7,7 @@ import zipfile
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 from xml.etree import ElementTree as ET
 
 MAX_ROWS = 5_000
@@ -113,12 +113,25 @@ def parse_google_sheet_url(url):
     return export_url
 
 
+class GoogleSheetRedirects(HTTPRedirectHandler):
+    """Allow HTTPS redirects only to Google Docs / Googleusercontent export hosts."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        parsed = urlsplit(newurl)
+        host = (parsed.hostname or "").lower()
+        if parsed.scheme != "https" or not (
+            host == "docs.google.com" or host.endswith(".googleusercontent.com")
+        ):
+            raise ValueError("Google Sheet redirected to an unsupported host.")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def fetch_google_sheet_csv(url):
     """Fetch CSV bytes from a shared Google Sheet URL."""
     export_url = parse_google_sheet_url(url)
     request = Request(export_url, headers={"User-Agent": "AgencyMail/1.0"})
     try:
-        with urlopen(request, timeout=20) as response:
+        with build_opener(GoogleSheetRedirects()).open(request, timeout=20) as response:
             ctype = (response.headers.get("Content-Type") or "").lower()
             data = response.read(MAX_INPUT + 1)
     except HTTPError as error:

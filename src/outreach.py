@@ -114,13 +114,26 @@ def migrate_schema(db):
         db.execute("PRAGMA foreign_keys=ON")
 
 
+ALLOWED_TABLES = frozenset({"account", "campaign", "campaign_message"})
+
+
 def lookup(db, table, identifier):
+    if table not in ALLOWED_TABLES:
+        raise ValueError("Unsupported record type.")
     if type(identifier) is not int:
         raise ValueError("Choose a saved record.")
     row = db.execute(f"SELECT * FROM {table} WHERE id=?", (identifier,)).fetchone()
     if row is None:
         raise ValueError("That record was not found.")
     return row
+
+
+def csv_cell(value):
+    """Neutralize spreadsheet formula prefixes when exporting CSV cells."""
+    text = "" if value is None else str(value)
+    if text and text[0] in ("=", "+", "-", "@", "\t", "\r"):
+        return "'" + text
+    return text
 
 
 def state():
@@ -536,9 +549,10 @@ def edit_message(identifier, item_id, subject, text):
         html_content = None
         if message["html_body"]:
             footer_lines = [line for line in footer.strip().splitlines() if line.strip() and line.strip() != UNSUBSCRIBE]
-            business = footer_lines[0] if footer_lines else ""
-            address = footer_lines[1] if len(footer_lines) > 1 else ""
-            html_content = render_html_email(text, business, address)
+            business = footer_lines[-2] if len(footer_lines) >= 2 else (footer_lines[0] if footer_lines else "")
+            address = footer_lines[-1] if len(footer_lines) >= 2 else ""
+            sig_text = "\n".join(footer_lines[:-2]) if len(footer_lines) > 2 else ""
+            html_content = render_html_email(text, business, address, sig_text)
         db.execute("UPDATE campaign_message SET subject=?,body=?,html_body=? WHERE id=?",
                    (subject, text + footer, html_content, item_id))
     return campaign_detail(identifier)
@@ -637,12 +651,12 @@ def export_campaign_csv(identifier, sender=None, status=None, reply_status=None)
             if reply_status != "none" and msg.get("reply_status") != reply_status:
                 continue
         writer.writerow([
-            msg["email"],
-            msg["status"],
-            msg.get("reply_status") or "",
-            msg_sender,
-            msg["subject"],
-            msg["consent_evidence"],
+            csv_cell(msg["email"]),
+            csv_cell(msg["status"]),
+            csv_cell(msg.get("reply_status") or ""),
+            csv_cell(msg_sender),
+            csv_cell(msg["subject"]),
+            csv_cell(msg["consent_evidence"]),
             msg.get("attempted_at") or "",
             msg.get("replied_at") or "",
         ])
@@ -677,8 +691,9 @@ def export_sender_report_csv(sender=None, campaign_id=None, status=None, reply_s
             if reply_status != "none" and row["reply_status"] != reply_status:
                 continue
         writer.writerow([
-            row["campaign"], row["email"], row["status"], row["reply_status"],
-            row["sender"], row["subject"], row["attempted_at"] or "", row["replied_at"] or "",
+            csv_cell(row["campaign"]), csv_cell(row["email"]), csv_cell(row["status"]),
+            csv_cell(row["reply_status"]), csv_cell(row["sender"]), csv_cell(row["subject"]),
+            row["attempted_at"] or "", row["replied_at"] or "",
         ])
     return buffer.getvalue()
 

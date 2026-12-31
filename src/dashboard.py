@@ -36,7 +36,7 @@ class Dashboard(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Content-Security-Policy",
-                         "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+                         "default-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
         self.end_headers()
         self.wfile.write(body)
 
@@ -51,6 +51,11 @@ class Dashboard(BaseHTTPRequestHandler):
             return self.json(403, {"error": "Use the local 127.0.0.1 dashboard address."})
         path = urlsplit(self.path).path
         asset = re.fullmatch(r"/assets/([a-zA-Z0-9_.-]+\.(js|css))", path)
+        if path == "/favicon.ico":
+            self.send_response(204)
+            self.send_header("Cache-Control", "max-age=86400")
+            self.end_headers()
+            return
         if path == "/" or asset:
             file = FRONTEND / path.lstrip("/") if asset else FRONTEND / "index.html"
             if not file.is_file():
